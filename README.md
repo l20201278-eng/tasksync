@@ -1,59 +1,69 @@
-# Tasksync
+# 🚀 TaskSync - Aplicación de Tareas Colaborativa (Angular & Node.js)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+Este proyecto implementa una solución full-stack para la gestión de tareas, utilizando **Angular** en el frontend (con componentes Standalone) y **Node.js/Express** en el backend. Destaca el uso de **Axios** para las peticiones HTTP y **Socket.IO** para la comunicación en tiempo real.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🛠️ Tecnologías Implementadas
 
-```bash
-ng serve
-```
+| Componente | Tecnología | Propósito |
+| :--- | :--- | :--- |
+| **Frontend** | Angular | Framework principal con arquitectura basada en componentes **Standalone**. |
+| **Peticiones HTTP** | Axios | Librería para realizar las peticiones CRUD (GET, POST, PUT, DELETE) al backend, reemplazando el HttpClient nativo de Angular. |
+| **Tiempo Real** | Socket.IO | Implementado en `TaskService` y `SocketService` para notificar a todos los clientes conectados sobre cambios en las tareas (creación, actualización o eliminación) sin necesidad de recargar la página. |
+| **Backend** | Node.js / Express | Servidor RESTful simple que gestiona la lógica y el almacenamiento de datos (usando `data.json` como base de datos simulada). |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 📦 Estructura del Proyecto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+El proyecto se divide en dos entornos principales:
 
-```bash
-ng generate component component-name
-```
+* **`tasksync/`**: Contiene la aplicación de Angular (Frontend).
+* **`server/`**: Contiene el servidor de Node.js/Express (Backend).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Archivos Clave del Frontend
 
-```bash
-ng generate --help
-```
+* `src/app/app.ts`: Componente raíz y configuración de los componentes Standalone.
+* `src/app/components/task-list/task-list.ts`: Componente que consume los servicios de Tarea y Socket para mostrar y actualizar la lista en tiempo real.
+* `src/app/components/task-form/task-form.ts`: Componente que utiliza Axios para enviar nuevas tareas al servidor.
+* `src/app/services/task.ts`: Servicio encargado de la comunicación REST (Axios).
+* `src/app/services/socket.ts`: Servicio encargado de la comunicación en tiempo real (Socket.IO).
 
-## Building
+---
 
-To build the project run:
+## ⚙️ Instrucciones de Instalación y Ejecución
 
-```bash
-ng build
-```
+Para iniciar la aplicación, es necesario ejecutar el backend y el frontend por separado.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 1. Iniciar el Backend (Servidor Node.js)
 
-## Running unit tests
+1.  Abre una terminal y navega al directorio del servidor:
+    ```bash
+    cd server
+    ```
+2.  Instala las dependencias del servidor (si no lo has hecho):
+    ```bash
+    npm install
+    ```
+3.  Inicia el servidor:
+    ```bash
+    node server.js
+    ```
+    *(El servidor debe indicar que está escuchando en el puerto 3000.)*
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### 2. Iniciar el Frontend (Aplicación Angular)
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1.  Abre una **segunda** terminal y navega al directorio raíz de Angular:
+    ```bash
+    cd tasksync
+    ```
+2.  Instala las dependencias de Angular (si no lo has hecho):
+    ```bash
+    npm install
+    ```
+3.  Inicia la aplicación Angular:
+    ```bash
+    ng serve --open
+    ```
+    *(La aplicación se abrirá automáticamente en tu navegador en **`http://localhost:4200`**.)*

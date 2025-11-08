@@ -1,0 +1,10 @@
+<h3>Agregar Nueva Tarea</h3>
+
+<input type="text" 
+       placeholder="Título de la tarea"
+       [(ngModel)]="newTaskTitle" 
+       (keyup.enter)="addTask()">
+
+<button (click)="addTask()" [disabled]="!newTaskTitle.trim()">
+  Crear Tarea
+</button>

@@ -1,0 +1,50 @@
+<style>
+/* Estilos simples (Puedes mover esto a task-list.css) */
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+.task-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+.task-list li.completed .title {
+    text-decoration: line-through;
+    color: #888;
+}
+.task-list li input[type="checkbox"] {
+    margin-right: 15px;
+}
+.task-list li .title {
+    flex-grow: 1;
+}
+.task-list li button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+
+<h2>Lista de Tareas TaskSync</h2>
+
+<ul class="task-list">
+    <li *ngFor="let task of tasks" [class.completed]="task.completed">
+        
+        <input 
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggleComplete(task)"
+            title="Marcar tarea como {{ task.completed ? 'incompleta' : 'completa' }}" 
+        >
+
+        <span class="title">{{ task.title }}</span>
+
+        <button (click)="deleteTask(task.id)">Eliminar</button>
+    </li>
+</ul>
